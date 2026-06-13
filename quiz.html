@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gioca a TrivialBattle - rispondi alle domande e scala la classifica"
+    />
+    <meta name="keywords" content="quiz, trivia, gioco" />
+    <meta name="author" content="Davide Comandatore" />
+    <title>TrivialBattle — Gioca</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <main class="page quiz-page">
+      <!-- SETUP SCREEN -->
+      <section class="quiz-setup" id="setupScreen">
+        <div class="setup-box">
+          <h1 class="section-title">
+            Configura il <span class="glow">Quiz</span>
+          </h1>
+          <p class="section-subtitle">Scegli le opzioni e inizia la sfida</p>
+
+          <div class="feedback" id="setupFeedback"></div>
+
+          <form id="setupForm" novalidate>
+            <div class="setup-grid">
+              <div class="form-group">
+                <label for="category">Categoria</label>
+                <select id="category">
+                  <!-- valorizzato con JS -->
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="difficulty">Difficoltà</label>
+                <select id="difficulty">
+                  <option value="">Qualsiasi</option>
+                  <option value="easy">🟢 Facile</option>
+                  <option value="medium">🟡 Medio</option>
+                  <option value="hard">🔴 Difficile</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Numero domande</label>
+                <select id="amount">
+                  <option value="5">5 domande</option>
+                  <option value="10" selected>10 domande</option>
+                  <option value="15">15 domande</option>
+                  <option value="20">20 domande</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="timePerQ">Tempo per domanda</label>
+                <select id="timePerQ">
+                  <option value="15">15 secondi</option>
+                  <option value="20" selected>20 secondi</option>
+                  <option value="30">30 secondi</option>
+                  <option value="45">45 secondi</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg setup-start-btn"
+            >
+              ⚡ Inizia il Quiz
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- LOADING SCREEN -->
+      <section class="quiz-loading hidden" id="loadingScreen">
+        <div class="loading-content">
+          <div class="spinner"></div>
+          <p>Caricamento domande...</p>
+        </div>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section class="quiz-game hidden" id="gameScreen">
+        <!-- Header bar -->
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span id="questionCounter">1 / 10</span>
+            <span class="quiz-category-label" id="quizCategoryLabel"
+              >Cultura Generale</span
+            >
+          </div>
+          <div class="quiz-score-display">
+            <span class="score-label">Punti</span>
+            <span class="score-value" id="liveScore">0</span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="quiz-progress">
+          <div
+            class="quiz-progress-fill"
+            id="progressFill"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <!-- Timer -->
+        <div class="quiz-timer-wrap">
+          <div class="timer-circle" id="timerCircle">
+            <svg viewBox="0 0 100 100">
+              <circle class="timer-bg" cx="50" cy="50" r="44" />
+              <circle class="timer-arc" cx="50" cy="50" r="44" id="timerArc" />
+            </svg>
+            <span class="timer-text" id="timerText">20</span>
+          </div>
+        </div>
+
+        <!-- Question -->
+        <div class="question-card" id="questionCard">
+          <p class="question-text" id="questionText">Caricamento...</p>
+        </div>
+
+        <!-- Answers -->
+        <div class="answers-grid" id="answersGrid">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Feedback strip -->
+        <div class="answer-feedback hidden" id="answerFeedback">
+          <span id="feedbackIcon"></span>
+          <span id="feedbackText"></span>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section class="quiz-results hidden" id="resultsScreen">
+        <div class="results-box">
+          <div class="results-trophy" id="resultsTrophy">🏆</div>
+          <h2 class="results-title" id="resultsTitle">Quiz Completato!</h2>
+          <div class="results-score">
+            <span class="rs-label">Punteggio finale</span>
+            <span class="rs-value" id="finalScore">0</span>
+          </div>
+
+          <div class="results-stats">
+            <div class="rs-stat">
+              <span class="rss-value" id="resCorrect">0</span>
+              <span class="rss-label">Corrette</span>
+            </div>
+            <div class="rs-stat">
+              <span class="rss-value" id="resWrong">0</span>
+              <span class="rss-label">Errate</span>
+            </div>
+            <div class="rs-stat">
+              <span class="rss-value" id="resAccuracy">0%</span>
+              <span class="rss-label">Precisione</span>
+            </div>
+            <div class="rs-stat">
+              <span class="rss-value" id="resTime">0s</span>
+              <span class="rss-label">Tempo medio</span>
+            </div>
+          </div>
+
+          <div class="results-review" id="resultsReview">
+            <!-- Answer review list -->
+          </div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" id="playAgainBtn">
+              🔄 Gioca ancora
+            </button>
+            <a href="index.html" class="btn btn-outline">🏠 Home</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/quiz.js"></script>
+  </body>
+</html>

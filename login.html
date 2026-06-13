@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Accedi a TrivialBattle - la piattaforma di quiz interattivi"
+    />
+    <meta name="keywords" content="quiz, trivia, gioco, conoscenza" />
+    <meta name="author" content="Davide Comandatore" />
+    <title>TrivialBattle — Accedi</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <main class="page login-page">
+      <div class="login-split">
+        <!-- Left: branding -->
+        <aside class="login-brand fade-up">
+          <div class="brand-content">
+            <div class="brand-logo">TRIVIAL<span>BATTLE</span></div>
+            <p class="brand-tagline">Metti alla prova<br />la tua mente.</p>
+            <ul class="brand-features">
+              <li><span class="feat-icon">⚡</span> Migliaia di domande</li>
+              <li><span class="feat-icon">🎯</span> Categorie multiple</li>
+            </ul>
+            <div class="brand-demo-card">
+              <div class="demo-q">Qual è la capitale dell'Australia?</div>
+              <div class="demo-answers">
+                <div class="demo-ans wrong">Sydney</div>
+                <div class="demo-ans correct">Canberra ✓</div>
+                <div class="demo-ans">Melbourne</div>
+                <div class="demo-ans">Brisbane</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: form -->
+        <section class="login-form-side fade-up fade-up-delay-1">
+          <div class="login-box">
+            <div class="login-header">
+              <h1>Bentornato</h1>
+              <p>Accedi per continuare la tua sfida</p>
+            </div>
+
+            <div class="demo-hint">
+              <span>Demo:</span>
+              <code>admin@triviabattle.com</code> / <code>admin123</code>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="la-tua@email.com"
+                  autocomplete="email"
+                />
+                <span class="field-error" id="emailError"
+                  >Inserisci un'email valida</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw"
+                    id="togglePw"
+                    aria-label="Mostra password"
+                  >
+                    👁
+                  </button>
+                </div>
+                <span class="field-error" id="passwordError"
+                  >La password deve avere almeno 8 caratteri</span
+                >
+              </div>
+
+              <div class="feedback" id="loginFeedback"></div>
+              <button
+                type="submit"
+                class="btn btn-primary btn-full"
+                id="loginBtn"
+              >
+                <span id="loginBtnText">Accedi</span>
+                <span id="loginSpinner" class="btn-spinner hidden"></span>
+              </button>
+            </form>
+
+            <p class="login-footer">
+              Non hai un account? <a href="#" id="showRegister">Registrati</a>
+            </p>
+
+            <!-- Register form (hidden by default) -->
+            <div id="registerSection" class="hidden">
+              <div class="divider"><span>oppure registrati</span></div>
+              <div class="feedback" id="registerFeedback"></div>
+              <form id="registerForm" novalidate>
+                <div class="form-group">
+                  <label for="regUsername">Username</label>
+                  <input
+                    type="text"
+                    id="regUsername"
+                    placeholder="il-tuo-nickname"
+                  />
+                  <span class="field-error" id="regUsernameError"
+                    >Username deve avere almeno 3 caratteri</span
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="regEmail">Email</label>
+                  <input
+                    type="email"
+                    id="regEmail"
+                    placeholder="la-tua@email.com"
+                  />
+                  <span class="field-error" id="regEmailError"
+                    >Email non valida</span
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="regPassword">Password</label>
+                  <input
+                    type="password"
+                    id="regPassword"
+                    placeholder="min. 8 caratteri"
+                  />
+                  <span class="field-error" id="regPasswordError"
+                    >Almeno 8 caratteri</span
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="regConfirm">Conferma Password</label>
+                  <input
+                    type="password"
+                    id="regConfirm"
+                    placeholder="ripeti la password"
+                  />
+                  <span class="field-error" id="regConfirmError"
+                    >Le password non coincidono</span
+                  >
+                </div>
+                <button type="submit" class="btn btn-outline btn-full">
+                  Crea account
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

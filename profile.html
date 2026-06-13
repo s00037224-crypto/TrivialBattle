@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Il tuo profilo TrivialBattle" />
+    <meta name="author" content="Davide Comandatore" />
+    <title>TrivialBattle — Profilo</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <main class="page">
+      <div class="profile-container">
+        <!-- Profile Header -->
+        <section class="profile-hero fade-up">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="profile-info">
+            <h1 class="profile-username" id="profileUsername">Username</h1>
+            <p class="profile-email" id="profileEmail">email@example.com</p>
+          </div>
+          <button class="btn btn-outline edit-toggle-btn" id="editToggleBtn">
+            ✏️ Modifica profilo
+          </button>
+        </section>
+
+        <div class="profile-grid">
+          <!-- Edit Profile Form -->
+          <section class="profile-edit-section card hidden" id="editSection">
+            <h2 class="card-title">Modifica Profilo</h2>
+            <div class="feedback" id="editFeedback"></div>
+            <form id="editForm" novalidate>
+              <div class="form-group">
+                <label for="editUsername">Username</label>
+                <input
+                  type="text"
+                  id="editUsername"
+                  placeholder="Il tuo nickname"
+                />
+                <span class="field-error" id="editUsernameError"
+                  >Minimo 3 caratteri</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="editEmail">Email</label>
+                <input
+                  type="email"
+                  id="editEmail"
+                  placeholder="la-tua@email.com"
+                />
+                <span class="field-error" id="editEmailError"
+                  >Email non valida</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="editBio">Bio</label>
+                <textarea
+                  id="editBio"
+                  rows="3"
+                  placeholder="Dicci qualcosa di te..."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  💾 Salva modifiche
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  id="cancelEditBtn"
+                >
+                  Annulla
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Danger zone -->
+        <section class="danger-zone fade-up">
+          <button class="btn btn-danger" id="logoutBtn">
+            🚪 Esci dall'account
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>
