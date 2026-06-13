@@ -66,11 +66,3 @@ Vengono assegnati 100 punti per ogni risposta esatta più un bonus velocità cal
 - Domande in inglese, decode HTML entities gestito via JS
 
 ---
-
-## 🎮 Funzionalità quiz
-
-- Configurazione: categoria, difficoltà, numero domande (5/10/15/20), tempo per domanda (15/20/30/45s)
-- Timer visivo con SVG animato e avviso rosso sotto 5 secondi
-- Punteggio: 100 punti base + bonus velocità (max +50)
-- Highlight risposta corretta/errata dopo ogni click
-- Review completa delle risposte a fine partita
